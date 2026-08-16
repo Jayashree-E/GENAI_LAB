@@ -1,0 +1,22 @@
+from transformers import pipeline
+
+generator = pipeline("text-generation", model="gpt2")
+
+zero_shot_prompt = ...
+few_shot_prompt = ...
+cot_prompt = ...
+
+for name, p in [
+    ("Zero-shot", zero_shot_prompt),
+    ("Few-shot", few_shot_prompt),
+    ("Chain-of-Thought", cot_prompt)
+]:
+    out = generator(
+        p,
+        max_length=len(p.split()) + 40,
+        num_return_sequences=1,
+        do_sample=False
+    )
+    print(f"=== {name} ===")
+    print(out[0]["generated_text"])
+    print()
